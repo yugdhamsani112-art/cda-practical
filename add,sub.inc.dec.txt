@@ -1,0 +1,33 @@
+ORG 100h             ; Origin for .COM program
+
+; Store operand1 and operand2 in registers
+MOV AL, 21h          ; Operand1 = 33 decimal
+MOV BL, 1Ah          ; Operand2 = 26 decimal
+
+
+; -------- ADDITION: AL + BL --------
+MOV CL, AL           ; Copy AL to CL
+ADD CL, BL           ; CL = AL + BL
+MOV [0200h], CL      ; Store result at memory location 0200h
+
+
+; -------- SUBTRACTION: AL - BL --------
+MOV CL, AL           ; Copy AL again
+SUB CL, BL           ; CL = AL - BL
+MOV [0201h], CL      ; Store result at memory location 0201h
+
+
+; -------- INCREMENT: AL + 1 --------
+MOV CL, AL
+INC CL               ; Increment by 1
+MOV [0202h], CL      ; Store result at memory location 0202h
+
+
+; -------- DECREMENT: BL - 1 --------
+MOV CL, BL
+DEC CL               ; Decrement by 1
+MOV [0203h], CL      ; Store result at memory location 0203h
+
+
+; End the program
+RET

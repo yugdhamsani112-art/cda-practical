@@ -1,0 +1,22 @@
+; Program to calculate factorial using looping
+
+NUM     DW  03h        ; number whose factorial is to be calculated
+RESULT  DW  0          ; place to store the result
+
+
+; ---- actual entry point of the program ----
+start:
+    MOV CX, NUM        ; move number into CX
+    MOV AX, 01h        ; initialize accumulator AX = 1
+
+NOTZEROLOOP:
+    MUL CX             ; AX = AX * CX
+    DEC CX             ; CX = CX - 1
+    JNZ NOTZEROLOOP    ; if CX != 0, repeat the loop
+
+    MOV RESULT, AX     ; store the result in memory
+
+    ; optional: print AX (depends on emulator)
+    ; print reg
+
+END start

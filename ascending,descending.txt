@@ -1,0 +1,35 @@
+.model small
+.stack 100h
+.data
+arr db 34, 12, 56, 9, 21      ; 5 elements to be sorted
+n   db 5
+
+.code
+main:
+mov cx, 4                     ; Outer loop count = n - 1
+
+outer_loop:
+mov si, 0                     ; Start index
+mov bx, cx                    ; Inner loop count
+
+inner_loop:
+mov al, arr[si]
+cmp al, arr[si+1]
+jbe no_swap
+
+; Swap arr[si] and arr[si+1]
+mov ah, arr[si+1]
+mov arr[si], ah
+mov arr[si+1], al
+
+no_swap:
+inc si
+dec bx
+jnz inner_loop
+
+dec cx
+jnz outer_loop
+
+exit:
+mov ah, 4Ch
+int 21h

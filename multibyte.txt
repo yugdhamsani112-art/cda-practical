@@ -1,0 +1,52 @@
+ORG 100h        ; for .COM format (remove or change for .EXE)
+
+; ------------------ DATA (store numbers) ------------------
+; Store first 4-byte number at 3000h (little-endian: LSB -> MSB)
+    MOV SI, 3000h
+    MOV [SI],    34h    ; byte0 (LSB)
+    MOV [SI+1],  12h    ; byte1
+    MOV [SI+2],  00h    ; byte2
+    MOV [SI+3],  00h    ; byte3 (MSB)
+
+; Store second 4-byte number at 3010h
+    MOV SI, 3010h
+    MOV [SI],    10h    ; byte0 (LSB)
+    MOV [SI+1],  02h    ; byte1
+    MOV [SI+2],  00h    ; byte2
+    MOV [SI+3],  00h    ; byte3 (MSB)
+
+; ------------------ MULTI-BYTE ADDITION (4 bytes) ------------------
+; Operand1: 3000h, Operand2: 3010h, Result: 3020h
+    MOV SI, 3000h    ; SI -> operand1
+    MOV DI, 3010h    ; DI -> operand2
+    MOV BX, 3020h    ; BX -> result destination
+    MOV CX, 4        ; number of bytes to add
+    CLC              ; clear carry before starting
+
+ADD_LOOP:
+    MOV AL, [SI]     ; load byte from operand1
+    ADC AL, [DI]     ; add with carry the byte from operand2
+    MOV [BX], AL     ; store result byte
+    INC SI
+    INC DI
+    INC BX
+    LOOP ADD_LOOP
+
+; ------------------ MULTI-BYTE SUBTRACTION (4 bytes) ------------------
+; Operand1: 3000h, Operand2: 3010h, Result: 3030h  (computes operand1 - operand2)
+    MOV SI, 3000h    ; SI -> operand1 again
+    MOV DI, 3010h    ; DI -> operand2 again
+    MOV BX, 3030h    ; BX -> result destination for subtraction
+    MOV CX, 4        ; number of bytes to subtract
+    CLC              ; clear carry (acts as no borrow initially)
+
+SUB_LOOP:
+    MOV AL, [SI]     ; load byte from operand1
+    SBB AL, [DI]     ; subtract with borrow the byte from operand2
+    MOV [BX], AL     ; store result byte
+    INC SI
+    INC DI
+    INC BX
+    LOOP SUB_LOOP
+
+    RET
